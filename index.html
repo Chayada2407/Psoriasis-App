@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แอปวิเคราะห์โรคสะเก็ดเงินเบื้องต้น</title>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; padding: 20px; max-width: 500px; margin: auto; }
+        .question { margin-bottom: 10px; }
+        #imagePreview { max-width: 100%; margin-top: 10px; display: none; }
+        .result-box { margin-top: 20px; padding: 15px; background-color: #f0f8ff; border-radius: 8px; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 15px;}
+    </style>
+</head>
+<body>
+
+    <h2>ระบบวิเคราะห์โรคผิวหนังเบื้องต้น</h2>
+    
+    <h3>1. อัปโหลดภาพบริเวณที่มีอาการ</h3>
+    <input type="file" id="imageUpload" accept="image/*" onchange="previewImage(event)">
+    <img id="imagePreview" alt="ภาพตัวอย่าง">
+
+    <h3>2. แบบสอบถามอาการเพิ่มเติม</h3>
+    <div class="question">
+        <input type="checkbox" id="symp1"> <label for="symp1">มีผื่นหนาและมีขุยสีเงินปกคลุม</label>
+    </div>
+    <div class="question">
+        <input type="checkbox" id="symp2"> <label for="symp2">มีอาการคัน เจ็บ หรือตึงบริเวณผิวหนัง</label>
+    </div>
+    <div class="question">
+        <input type="checkbox" id="symp3"> <label for="symp3">เมื่อแกะสะเก็ดออก มีเลือดซึมเป็นจุดเล็กๆ</label>
+    </div>
+
+    <button type="button" onclick="analyzeData()">วิเคราะห์ผลลัพธ์</button>
+
+    <div id="resultContainer" class="result-box" style="display:none;">
+        <h3>ผลการวิเคราะห์:</h3>
+        <p id="aiResult"></p>
+        <p id="finalConclusion">กำลังประมวลผล...</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
